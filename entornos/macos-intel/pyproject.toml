@@ -1,0 +1,29 @@
+[project]
+name = "unidad5-agent-edition-macos-intel"
+version = "0.1.0"
+description = "Entorno alternativo para Mac con procesador Intel: torch 2.2.2 es la última versión con ruedas para macOS x86_64"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.2.2",              # última versión de torch para macOS Intel (solo hasta Python 3.12)
+    "numpy<2",                   # torch 2.2.2 se compiló contra NumPy 1.x
+    "transformers>=4.40,<5",     # M9; transformers 5 exige torch >= 2.6
+    "safetensors",
+]
+
+[tool.uv]
+package = false
+# macOS Intel; Linux x64 solo para que el docente pueda probar este mismo entorno en un servidor
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
