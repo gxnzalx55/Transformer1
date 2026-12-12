@@ -22,3 +22,20 @@ print("query_2:", query_2)
 keys = inputs @ W_key
 values = inputs @ W_value
 print("keys:", tuple(keys.shape), " values:", tuple(values.shape))
+
+# ── M3 · bloque 2 de 2 · puntuaciones, pesos y z(2) · §3.4.1 ──
+# 4. ω22: la consulta 2 frente a su propia clave
+print("ω22:", query_2.dot(keys[1]).item())
+
+# 5. La consulta 2 frente a todas las claves
+attn_scores_2 = query_2 @ keys.T
+print("Puntuaciones:", attn_scores_2)
+
+# 6. Escalar por la raíz de d_k y normalizar
+d_k = keys.shape[-1]
+attn_weights_2 = torch.softmax(attn_scores_2 / d_k**0.5, dim=-1)
+print("Pesos:", attn_weights_2)
+
+# 7. Vector de contexto: suma ponderada de los VALORES, no de las entradas
+context_vec_2 = attn_weights_2 @ values
+print("z(2):", context_vec_2)
